@@ -49,6 +49,7 @@ int main()
 			break;
 		case 2:
 			addItem(inventory);
+			break;
 		case 0:
 			running = false;
 			break;
