@@ -1,3 +1,5 @@
+#include "console.h"
+
 #include <cstddef>
 #include <iomanip>
 #include <iostream>
@@ -11,6 +13,10 @@ struct Item
 	double weight = 0.0; //kg per item
 	int value = 0; //gold per item
 };
+
+constexpr std::size_t MaxNameLength = 15;
+
+void addItem(std::vector<Item>& items);
 
 void printInventory(const std::vector<Item>& items);
 double totalWeight(const std::vector<Item>& items);
@@ -27,7 +33,30 @@ int main()
 		{ "Shield", 1, 10.0, 180 }
 	};
 
-	printInventory(inventory);
+	bool running = true;
+	while (running)
+	{
+		std::cout << "\n=== Inventory Manager ===\n"
+			<< "1. Show inventory\n"
+			<< "2. Add item\n"
+			<< "0. Quit\n";
+
+		const int choice = console::readInt("> ", 0, 2);
+		switch (choice)
+		{
+		case 1:
+			printInventory(inventory);
+			break;
+		case 2:
+			addItem(inventory);
+		case 0:
+			running = false;
+			break;
+		default:
+			break;
+		}
+	}
+	std::cout << "Bye!\n";
 	return 0;
 }
 
@@ -100,4 +129,22 @@ void printInventory(const std::vector<Item>& items)
 	{
 		std::cout << "Heaviest item: " << items[heaviest].name << '\n';
 	}
+}
+
+void addItem(std::vector<Item>& items)
+{
+	Item item;
+
+	item.name = console::readLine("Name: ");
+	while (item.name.empty() || item.name.size() > MaxNameLength)
+	{
+		std::cout << "The name must be 1 to " << MaxNameLength << " characters.\n";
+		item.name = console::readLine("Name: ");
+	}
+	item.quantity = console::readInt("Quantity: ", 1, 9999);
+	item.weight = console::readDouble("Weight per item (kg): ", 0.0, 1000.0);
+	item.value = console::readInt("Value per item (gold): ", 0, 1000000);
+
+	items.push_back(item);
+	std::cout << "Added " << item.quantity << "x " << item.name << "\n";
 }
