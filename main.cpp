@@ -69,9 +69,11 @@ int main()
 			<< "3. Find item\n"
 			<< "4. Remove item\n"
 			<< "5. Remove worthless items\n"
+			<< "6. Sort inventory\n"
+			<< "7. Filter by category\n"
 			<< "0. Quit\n";
 
-		const int choice = console::readInt("> ", 0, 5);
+		const int choice = console::readInt("> ", 0, 7);
 		switch (choice)
 		{
 		case 1:
@@ -88,6 +90,12 @@ int main()
 			break;
 		case 5:
 			removeWorthlessItems(inventory);
+			break;
+		case 6:
+			sortInventory(inventory);
+			break;
+		case 7:
+			filterByCategory(inventory);
 			break;
 		case 0:
 			running = false;
