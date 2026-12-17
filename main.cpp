@@ -155,19 +155,19 @@ void printInventory(const std::vector<Item>& items)
 		return;
 	}
 
-	std::cout << std::left << std::setw(16) << "Name"
+	std::cout << std::left << std::setw(16) << "Name" << std::setw(12) << "Category"
 		<< std::right << std::setw(5) << "Qty" << std::setw(10) << "Weight"
 		<< std::setw(8) << "Value" << '\n';
-	std::cout << std::string(39, '-') << '\n';
+	std::cout << std::string(51, '-') << '\n';
 
 	std::cout << std::fixed << std::setprecision(2);
 	for (const Item& item : items)
 	{
-		std::cout << std::left << std::setw(16) << item.name
+		std::cout << std::left << std::setw(16) << item.name << std::setw(12) << categoryName(item.category)
 			<< std::right << std::setw(5) << item.quantity << std::setw(10) << item.weight
 			<< std::setw(8) << item.value << '\n';
 	}
-	std::cout << std::string(39, '-') << '\n';
+	std::cout << std::string(51, '-') << '\n';
 	std::cout << items.size() << " item types, total weight " << totalWeight(items)
 		<< " kg, total value " << totalValue(items) << " gold\n";
 	std::cout << std::defaultfloat << std::setprecision(6);
@@ -192,6 +192,7 @@ void addItem(std::vector<Item>& items)
 	item.quantity = console::readInt("Quantity: ", 1, 9999);
 	item.weight = console::readDouble("Weight per item (kg): ", 0.0, 1000.0);
 	item.value = console::readInt("Value per item (gold): ", 0, 1000000);
+	item.category = readCategory();
 
 	items.push_back(item);
 	std::cout << "Added " << item.quantity << "x " << item.name << "\n";
@@ -273,4 +274,79 @@ void removeWorthlessItems(std::vector<Item>& items)
 {
 	const auto removed = std::erase_if(items, [](const Item& item) { return item.value == 0; });
 	std::cout << "Removed " << removed << " worthless item type(s).\n";
+}
+
+std::string categoryName(Category category)
+{
+	switch (category)
+	{
+	case Category::Weapon:
+		return "Weapon";
+	case Category::Armor:
+		return "Armor";
+	case Category::Consumable:
+		return "Consumable;";
+	case Category::Material:
+		return "Material";
+	case Category::Misc:
+		return "Misc";
+	}
+	return "Unknown";
+}
+
+Category readCategory()
+{
+	std::cout << "Categories: 0) Weapon, 1) Armor, 2) Consumable, 3) Material, 4) Misc\n";
+	const int number = console::readInt("Category: ", 0, 4);
+	return static_cast<Category>(number);
+}
+
+void sortInventory(std::vector<Item>& items)
+{
+	std::cout << "Sort by: 1) Name, 2) Value (Highest First), 3) Weight (Heaviest First), 4) Category then Name\n";
+	const int choice = console::readInt("> ", 1, 4);
+	switch (choice)
+	{
+	case 1:
+		std::sort(items.begin(), items.end(),
+			[](const Item& a, const Item& b) {return a.name < b.name; });
+		break;
+	case 2:
+		std::sort(items.begin(), items.end(),
+			[](const Item& a, const Item& b) {return a.value > b.value; });
+		break;
+	case 3:
+		std::sort(items.begin(), items.end(),
+			[](const Item& a, const Item& b) {return a.weight > b.weight; });
+		break;
+	case 4:
+		std::sort(items.begin(), items.end(),
+			[](const Item& a, const Item& b)
+			{
+				if (a.category != b.category)
+				{
+					return a.category < b.category;
+				}
+				return a.name < b.name;
+			});
+		break;
+	}
+	std::cout << "Sorted.\n";
+	printInventory(items);	
+}
+
+void filterByCategory(const std::vector<Item>& items)
+{
+	const Category wanted = readCategory();
+
+	std::vector<Item> matches;
+	std::copy_if(items.begin(), items.end(), std::back_inserter(matches),
+		[wanted](const Item& item) { return item.category == wanted; });
+
+	if (matches.empty())
+	{
+		std::cout << "No items in category " << categoryName(wanted) << ".\n";
+		return;
+	}
+	printInventory(matches);
 }
