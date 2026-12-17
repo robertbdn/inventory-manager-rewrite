@@ -235,7 +235,7 @@ void removeItem(std::vector<Item>& items)
 	{
 		const std::string removedName = item.name;
 		items.erase(items.begin() + index);
-		std::cout << "Removed all " << item.name << ".\n";
+		std::cout << "Removed all " <<  removedName << ".\n";
 	}
 	else
 	{
