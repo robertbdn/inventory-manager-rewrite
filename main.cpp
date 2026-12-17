@@ -285,7 +285,7 @@ std::string categoryName(Category category)
 	case Category::Armor:
 		return "Armor";
 	case Category::Consumable:
-		return "Consumable;";
+		return "Consumable";
 	case Category::Material:
 		return "Material";
 	case Category::Misc:
