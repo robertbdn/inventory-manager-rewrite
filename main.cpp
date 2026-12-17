@@ -50,13 +50,14 @@ int heaviestIndex(const std::vector<Item>& items);
 int main()
 {
 	std::vector<Item> inventory = {
-		{ "Health Potion", 3, 0.5, 25 },
-		{ "Iron Sword", 1, 4.0, 150 },
-		{ "Arrow", 40, 0.05, 1 },
-		{ "Leather Armor", 1, 6.5, 90 },
-		{ "Shield", 1, 10.0, 180 },
-		{ "Rusty Nail", 5, 0.01, 0 },
-		{ "Pebble", 3, 0.1, 0 }
+		{ "Health Potion", 3, 0.5, 25, Category::Consumable },
+		{ "Iron Sword", 1, 4.0, 150, Category::Weapon },
+		{ "Arrow", 40, 0.05, 1, Category::Weapon },
+		{ "Leather Armor", 1, 6.5, 90, Category::Armor },
+		{ "Shield", 1, 10.0, 180, Category::Armor },
+		{ "Rusty Nail", 5, 0.01, 0, Category::Material },
+		{ "Pebble", 3, 0.1, 0, Category::Misc },
+		{ "apple", 2, 0.2, 2, Category::Consumable }
 	};
 
 	bool running = true;
