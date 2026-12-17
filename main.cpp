@@ -3,10 +3,20 @@
 #include <algorithm>
 #include <cctype>
 #include <cstddef>
+#include <iterator>
 #include <iomanip>
 #include <iostream>
 #include <string>
 #include <vector>
+
+enum class Category
+{
+	Weapon,
+	Armor,
+	Consumable,
+	Material,
+	Misc
+};
 
 struct Item
 {
@@ -14,7 +24,13 @@ struct Item
 	int quantity = 1;
 	double weight = 0.0; //kg per item
 	int value = 0; //gold per item
+	Category category = Category::Misc;
 };
+
+std::string categoryName(Category category);
+Category readCategory();
+void sortInventory(std::vector<Item>& items);
+void filterByCategory(const std::vector<Item>& items);
 
 constexpr std::size_t MaxNameLength = 15;
 
